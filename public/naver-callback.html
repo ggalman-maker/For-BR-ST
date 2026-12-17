@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>네이버 로그인</title></head>
+<body><p>로그인 중입니다…</p>
+<script>
+  // 네이버가 돌려준 code/state를 앱에 넘기고 앱으로 돌아갑니다.
+  var q = new URLSearchParams(location.search);
+  sessionStorage.setItem('naver_cb', JSON.stringify({ code: q.get('code'), state: q.get('state'), error: q.get('error') }));
+  location.replace('/');
+</script></body></html>
